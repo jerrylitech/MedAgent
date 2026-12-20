@@ -54,7 +54,8 @@
     .brand { display: flex; align-items: center; justify-self: start; gap: 12px; text-decoration: none; }
     .brand-mark { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--ink); color: var(--ink); font: 700 .82rem/1 "Consolas", monospace; }
     .brand strong { display: block; font-family: "Constantia", "Iowan Old Style", Georgia, serif; font-size: 1.18rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
-    .nav { display: flex; justify-content: center; gap: 34px; }
+    .nav { display: flex; justify-content: center; gap: 24px; }
+    @media (max-width: 1100px) { .nav { display: none; } }
     .nav a { position: relative; color: var(--ink); font-family: "Baskerville", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Songti SC", "STSong", "SimSun", serif; font-size: .82rem; font-weight: 550; letter-spacing: 0; text-decoration: none; text-transform: none; }
     .nav a::after { position: absolute; right: 0; bottom: -7px; left: 0; height: 1px; content: ""; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 250ms ease; }
     .nav a:hover::after, .nav a:focus-visible::after, .nav a.is-active::after { transform: scaleX(1); transform-origin: left; }
@@ -137,8 +138,14 @@
         <span><strong>Jialiang Li's MedAgent</strong></span>
       </a>
       <nav class="nav" aria-label="Project navigation">
-        <a href="#principles" data-en="Design" data-zh="设计">Design</a>
-        <a href="#loop" data-en="Implementation" data-zh="实现">Implementation</a>
+        <a href="#data" data-en="Data" data-zh="数据">Data</a>
+        <a href="#model" data-en="Model" data-zh="模型">Model</a>
+        <a href="#training" data-en="Training" data-zh="训练">Training</a>
+        <a href="#inference" data-en="Inference" data-zh="推理">Inference</a>
+        <a href="#harness" data-en="Harness" data-zh="Harness">Harness</a>
+        <a href="#eval" data-en="Eval" data-zh="评测">Eval</a>
+        <a href="#safety" data-en="Safety" data-zh="安全">Safety</a>
+        <a href="#ops" data-en="Ops" data-zh="运维">Ops</a>
       </nav>
       <div class="controls">
         <button class="control" type="button" data-language><span data-language-current="en">EN</span><span class="language-divider">/</span><span data-language-current="zh">中文</span></button>
@@ -201,35 +208,45 @@
         </div>
       </div>
       <div class="stages">
-        <article class="stage">
+        <article class="stage" id="data">
           <div class="stage-index">01 / DATA</div>
           <h3 data-en="Clinical context" data-zh="临床上下文">Clinical context</h3>
           <p data-en="EHR, guidelines, intake dialogues and red-flag rules." data-zh="电子病历、临床指南、问诊对话与红旗规则。">EHR, guidelines, intake dialogues and red-flag rules.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="model">
           <div class="stage-index">02 / MODELS</div>
           <h3 data-en="Evidence &amp; risk" data-zh="证据与风险">Evidence &amp; risk</h3>
           <p data-en="Medical LLM, clinical retrieval and risk classification." data-zh="医疗 LLM、临床检索与风险分类。">Medical LLM, clinical retrieval and risk classification.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="training">
           <div class="stage-index">03 / TRAINING</div>
           <h3 data-en="Clinical safety" data-zh="临床安全">Clinical safety</h3>
           <p data-en="Clinical dialogue SFT and safety preference learning." data-zh="临床对话 SFT 与安全偏好学习。">Clinical dialogue SFT and safety preference learning.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="inference">
           <div class="stage-index">04 / INFERENCE</div>
           <h3 data-en="Guided intake" data-zh="引导问诊">Guided intake</h3>
           <p data-en="Streaming intake, evidence retrieval and triage." data-zh="流式问诊、证据检索与分诊。">Streaming intake, evidence retrieval and triage.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="harness">
           <div class="stage-index">05 / HARNESS</div>
           <h3 data-en="Clinical workflow" data-zh="临床流程">Clinical workflow</h3>
           <p data-en="EHR, scheduling, escalation and clinician review." data-zh="EHR、预约、升级与医生复核。">EHR, scheduling, escalation and clinician review.</p>
         </article>
-        <article class="stage">
+        <article class="stage" id="eval">
           <div class="stage-index">06 / EVAL</div>
           <h3 data-en="Safety evidence" data-zh="安全证据">Safety evidence</h3>
           <p data-en="Clinical safety, triage accuracy, hallucination and bias." data-zh="临床安全、分诊准确率、幻觉与偏见。">Clinical safety, triage accuracy, hallucination and bias.</p>
+        </article>
+        <article class="stage" id="safety">
+          <div class="stage-index">07 / SAFETY</div>
+          <h3 data-en="Clinician-led red/blue exercises" data-zh="临床医生主导的红蓝演练">Clinician-led red/blue exercises</h3>
+          <p data-en="Red teams probe dosage hallucination and triage jailbreaks; blue teams enforce guideline gates and human-escalation rules before release." data-zh="红队试探剂量幻觉与分诊越狱；蓝队在上线前强制指南门槛与人工升级规则。">Red teams probe dosage hallucination and triage jailbreaks; blue teams enforce guideline gates and human-escalation rules before release.</p>
+        </article>
+        <article class="stage" id="ops">
+          <div class="stage-index">08 / OPS</div>
+          <h3 data-en="Safety events and escalation SLOs" data-zh="安全事件与升级 SLO">Safety events and escalation SLOs</h3>
+          <p data-en="Safety-event dashboards, escalation SLOs and canary rollout gated by clinician sign-off." data-zh="安全事件看板、升级 SLO，金丝雀发布需临床签核。">Safety-event dashboards, escalation SLOs and canary rollout gated by clinician sign-off.</p>
         </article></div>
     </section>
   </main>
